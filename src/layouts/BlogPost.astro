@@ -20,6 +20,7 @@ import Toc from "@components/Toc.astro";
 import "katex/dist/katex.min.css";
 import Comment from "@components/comment/Comment.astro";
 import Tags from "@components/Tags.astro";
+import SeriesNav from "@components/content/SeriesNav.astro";
 
 import "@/styles/markdown.css";
 import "@/styles/aside.css";
@@ -39,10 +40,21 @@ interface Props {
     text: string;
   }>;
   tags?: CollectionEntry<"blog">["data"]["tags"];
+  series?: string;
+  seriesOrder?: number;
 }
 
-const { title, description, pubDate, updatedDate, heroImage, headings, tags } =
-  Astro.props;
+const {
+  title,
+  description,
+  pubDate,
+  updatedDate,
+  heroImage,
+  headings,
+  tags,
+  series,
+  seriesOrder,
+} = Astro.props;
 ---
 
 <BaseLayout
@@ -121,6 +133,9 @@ const { title, description, pubDate, updatedDate, heroImage, headings, tags } =
       <div class="mt-10" id="post-content">
         <slot />
       </div>
+
+      <!-- Navegación de serie (solo si el post pertenece a una) -->
+      {series && <SeriesNav series={series} current={seriesOrder} />}
 
       <Comment />
     </article>

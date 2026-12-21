@@ -18,6 +18,9 @@ const blog = defineCollection({
       category: z.union([z.string(), z.array(z.string())]).optional(),
       draft: z.boolean().optional(),
       locked: z.boolean().optional().default(false),
+      // Serie: agrupa posts en una línea (ej. "appsec-dast") con un orden
+      series: z.string().optional(),
+      seriesOrder: z.number().optional(),
     }),
 });
 
