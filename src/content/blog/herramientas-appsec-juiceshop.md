@@ -15,7 +15,7 @@ tags:
   - Snyk
   - OWASP ZAP
   - Juice Shop
-draft: true
+draft: false
 ---
 
 En el post anterior vimos la teoría: SAST mira el código, DAST ataca la app corriendo, y el pentest manual encuentra lo que las herramientas no ven. Ahora lo hacemos tangible: corremos las herramientas **reales** sobre una misma aplicación —[OWASP Juice Shop](https://owasp.org/www-project-juice-shop/)— y comparamos qué detecta cada enfoque.
@@ -124,12 +124,14 @@ Abres `zap-report.html` en el navegador y tienes el reporte con las alertas por 
 
 Esta es la tabla que vale oro, porque muestra en concreto la tesis del post anterior:
 
-| Enfoque | Herramienta | Qué encontró bien | Qué se le escapa |
-| --- | --- | --- | --- |
-| SAST | Semgrep | Patrones peligrosos en el código (concatenación SQL) | No sabe si la ruta es explotable en runtime |
-| SCA | Snyk | Dependencias con CVEs conocidos | No ve la lógica propia de la app |
-| DAST | ZAP | Fallos visibles desde afuera (headers, cookies) | No entra a lógica de negocio ni cadenas complejas |
-| Manual | Burp + criterio | La explotación real y encadenada | Lento; depende del analista |
+| Enfoque | Herramienta | Hallazgos en el lab | Qué cubre bien | Qué se le escapa |
+| --- | --- | --- | --- | --- |
+| SAST | Semgrep | 69 hallazgos (1220 archivos) | Patrones peligrosos en el código | Si la ruta es explotable en ejecución |
+| SAST | Snyk Code | 340 issues | Secretos hardcodeados, HTTP en claro | El contexto de runtime |
+| SCA | Snyk | 127 issues (6 crít., 56 altas) | Dependencias con CVEs conocidos | La lógica propia de la app |
+| Calidad | SonarQube | 65 seg. / 107 fiab. / 124 mant. | Panel de calidad + seguridad | La explotabilidad real |
+| DAST | ZAP | 2 medias, 3 bajas | Fallos visibles desde afuera (headers, config) | Lógica de negocio y cadenas complejas |
+| Manual | Burp + criterio | la SQLi explotada (próximo post) | La explotación real y encadenada | Lento; depende del analista |
 
 La conclusión se sostiene sola: cada herramienta cubre una franja, ninguna lo ve todo, y el hallazgo que de verdad compromete la app casi siempre lo cierra el análisis manual. Eso es lo que veremos en el próximo post.
 
@@ -145,10 +147,3 @@ Hacen lo mismo que las gratuitas con más integración y soporte. Nombrarlas imp
 ## Cierre
 
 Las herramientas son el punto de partida de toda auditoría, no el final. Ya vimos qué encuentra cada una sobre Juice Shop; en el próximo post bajamos al detalle con la primera vulnerabilidad a mano: **inyección SQL de principio a fin**, de Burp a sqlmap.
-
-<!--
-NOTA DE BORRADOR (quitar antes de publicar):
-Cuando tengas el lab y las capturas, crea la carpeta images_tools/ dentro de
-content/blog/ y reemplaza cada bloque "📸 Captura pendiente" por la imagen real:
-![descripción](images_tools/01-juiceshop-home.png)
--->
